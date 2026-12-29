@@ -4,238 +4,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akshiuv | Create Something Special</title>
+<title>AKSHIUV - Make Moments Special</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 body{
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#160d2b,#49245f,#bd6595);
-color:white;min-height:100vh;
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#160d2b,#49245f,#bd6595);
+ min-height:100vh;
 }
-header{text-align:center;padding:28px 15px}
-.logo{font-size:38px;font-weight:800;letter-spacing:2px}
-.tagline{margin-top:8px;color:#f5d9ed}
-main{max-width:850px;margin:auto;padding:15px}
+header{text-align:center;padding:20px}
+.logo{font-size:38px;font-weight:bold;letter-spacing:3px}
+main{max-width:750px;margin:auto}
 .card{
-background:rgba(255,255,255,.12);
-border:1px solid rgba(255,255,255,.2);
-border-radius:20px;padding:22px;margin-bottom:20px;
-backdrop-filter:blur(10px);
+ background:#ffffff1c;
+ border:1px solid #ffffff40;
+ border-radius:18px;
+ padding:22px;margin:18px 0;
 }
-h2{margin-bottom:15px}
 input,textarea,select{
-width:100%;padding:13px;margin:8px 0 14px;
-border:0;border-radius:10px;font-size:16px;
-background:#fff;color:#292035;
+ width:100%;padding:13px;margin:8px 0 15px;
+ border:0;border-radius:9px;
+ font-size:16px;box-sizing:border-box;
 }
-textarea{min-height:100px;resize:vertical}
+textarea{min-height:110px}
 button{
-border:0;border-radius:12px;padding:13px 18px;
-background:#ffb6dc;color:#35133d;
-font-weight:bold;font-size:15px;cursor:pointer;
-margin:5px 4px 5px 0;
+ padding:13px 18px;border:0;border-radius:10px;
+ background:#ffb6dc;color:#35133d;
+ font-weight:bold;font-size:15px;cursor:pointer;
+ margin:5px 3px;
 }
-button:hover{background:#fff}
-.secondary{background:#e6d4ff}
-#preview{
-display:none;text-align:center;padding:35px 15px;
-background:linear-gradient(135deg,#ffe0ef,#e9d8ff);
-color:#49245f;border-radius:18px;
-}
-#preview h2{font-size:30px}
-#preview p{white-space:pre-wrap;line-height:1.6}
-.small{font-size:13px;color:#f5d9ed;line-height:1.5}
+button:disabled{opacity:.5}
 .result{
-background:rgba(255,255,255,.1);
-padding:12px;border-radius:10px;margin-top:10px;
+ padding:13px;margin:10px 0;
+ border-radius:10px;background:#ffffff20;
+ overflow-wrap:anywhere;
 }
-footer{text-align:center;padding:25px;color:#f5d9ed}
+.small{font-size:13px;line-height:1.5;color:#f6dced}
+#status{padding:10px;overflow-wrap:anywhere}
+#preview{
+ display:none;background:#ffe0ef;color:#49245f;
+ padding:25px;border-radius:15px;margin-top:15px;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+a{color:#ffe0ef}
+footer{text-align:center;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">✦ AKSHIUV ✦</div>
-<p class="tagline">Make every moment unforgettable.</p>
+ <div class="logo">✦ AKSHIUV ✦</div>
+ <p>Make every moment unforgettable.</p>
 </header>
 
 <main>
-<section class="card" id="creator">
-<h2>✨ Create Your Special Page</h2>
+ <section class="card">
+  <h2>✨ Create Your Special Page</h2>
 
-<label>Page name</label>
-<input id="pageName" placeholder="Example: birthday-surprise">
+  <label>Unique page name</label>
+  <input id="slug" placeholder="birthday-surprise">
 
-<label>Who is this page for?</label>
-<input id="person" placeholder="Enter a name">
+  <label>Who is this page for?</label>
+  <input id="person" placeholder="Enter a name">
 
-<label>Choose your occasion</label>
-<select id="occasion">
-<option>Birthday</option>
-<option>Anniversary</option>
-<option>Friendship</option>
-<option>Special Message</option>
-<option>Celebration</option>
-</select>
+  <label>Occasion</label>
+  <select id="occasion">
+   <option>Birthday</option>
+   <option>Anniversary</option>
+   <option>Friendship</option>
+   <option>Special Message</option>
+   <option>Celebration</option>
+  </select>
 
-<label>Your message</label>
-<textarea id="message" placeholder="Write something special..."></textarea>
+  <label>Your message</label>
+  <textarea id="message" placeholder="Write something special..."></textarea>
 
-<label>Choose a theme</label>
-<select id="theme">
-<option value="pink">Pink Dreams</option>
-<option value="purple">Purple Magic</option>
-<option value="blue">Blue Sky</option>
-<option value="gold">Golden Glow</option>
-</select>
+  <label>Theme</label>
+  <select id="theme">
+   <option>Pink Dreams</option>
+   <option>Purple Magic</option>
+   <option>Blue Sky</option>
+   <option>Golden Glow</option>
+  </select>
 
-<button onclick="createPage()">Create My Page ✨</button>
-<button class="secondary" onclick="clearForm()">Clear</button>
-</section>
+  <button id="createBtn" onclick="createPage()">Create My Page ✨</button>
+  <p id="status" class="small">Connecting to Akshiuv...</p>
+ </section>
 
-<section class="card">
-<h2>💌 Your Preview</h2>
-<div id="preview">
-<h2 id="previewTitle"></h2>
-<p id="previewMessage"></p>
-<p id="previewFrom"></p>
-</div>
-<p class="small" id="shareInfo">
-Your created pages are currently saved only in this browser.
-</p>
-<button id="musicButton" onclick="toggleMusic()">♫ Play Music</button>
-</section>
+ <section class="card">
+  <h2>💌 Page Preview</h2>
+  <div id="preview">
+   <h2 id="previewTitle"></h2>
+   <p id="previewMessage"></p>
+   <p id="previewOccasion"></p>
+   <p id="previewLink"></p>
+  </div>
+ </section>
 
-<section class="card">
-<h2>🔎 Find Your Saved Pages</h2>
-<input id="searchBox" placeholder="Search by page name..." oninput="showPages()">
-<div id="savedPages"></div>
-</section>
+ <section class="card">
+  <h2>🔎 Find Public Pages</h2>
+  <input id="search" placeholder="Search page name or person">
+  <button onclick="searchPages()">Search</button>
+  <div id="results"></div>
+ </section>
 </main>
 
 <footer>
-<p>Made with ✨ by Akshiuv</p>
-<p class="small">Create • Celebrate • Share Happiness</p>
+ <p>Made with ✨ by AKSHIUV</p>
+ <p class="small">Create • Celebrate • Share</p>
 </footer>
 
-<script>
-let pages=JSON.parse(localStorage.getItem("akshiuvPages")||"[]");
-let audioContext=null;
-let oscillator=null;
-let playing=false;
+<script type="module">
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-function createPage(){
-const name=document.getElementById("pageName").value.trim();
-const person=document.getElementById("person").value.trim();
-const message=document.getElementById("message").value.trim();
-const occasion=document.getElementById("occasion").value;
-const theme=document.getElementById("theme").value;
+import {getAuth,signInAnonymously}
+ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-if(!name||!person||!message){
-alert("Please fill in the page name, person's name and message.");
-return;
-}
+import {
+ getFirestore,collection,addDoc,getDocs,
+ query,where,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const page={
-name:name.toLowerCase().replace(/\s+/g,"-"),
-person, message, occasion, theme,
-date:new Date().toLocaleDateString()
+const firebaseConfig = {
+ apiKey: "AIzaSyBimk41xvJMjJ9yt_VuEP6EseZCvzaLGBU",
+ authDomain: "akshiuv.firebaseapp.com",
+ projectId: "akshiuv",
+ storageBucket: "akshiuv.firebasestorage.app",
+ messagingSenderId: "633957707566",
+ appId: "1:633957707566:web:4d83b7a513402ac0f194bf",
+ measurementId: "G-Y2TSHC7CKC"
 };
 
-const existing=pages.findIndex(p=>p.name===page.name);
-if(existing>=0) pages[existing]=page;
-else pages.unshift(page);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const pagesRef=collection(db,"pages");
 
-localStorage.setItem("akshiuvPages",JSON.stringify(pages));
-showPreview(page);
-showPages();
+let currentUser=null;
+
+const status=document.getElementById("status");
+const createBtn=document.getElementById("createBtn");
+
+function showStatus(message){
+ status.textContent=message;
+}
+
+try{
+ const credential=await signInAnonymously(auth);
+ currentUser=credential.user;
+ showStatus("Connected to Akshiuv! You can create your page.");
+ createBtn.disabled=false;
+}catch(error){
+ showStatus("Connection error: "+error.message);
+ createBtn.disabled=true;
+}
+
+function makeSlug(value){
+ return value.toLowerCase().trim()
+ .replace(/[^a-z0-9-]/g,"-")
+ .replace(/-+/g,"-")
+ .replace(/^-|-$/g,"");
 }
 
 function showPreview(page){
-const preview=document.getElementById("preview");
-preview.style.display="block";
-document.getElementById("previewTitle").textContent=
-"Happy "+page.occasion+", "+page.person+"! 💖";
-document.getElementById("previewMessage").textContent=page.message;
-document.getElementById("previewFrom").textContent="— Made with love on Akshiuv";
-
-const colors={
-pink:"linear-gradient(135deg,#ffe0ef,#e9d8ff)",
-purple:"linear-gradient(135deg,#e4d5ff,#f8d5f2)",
-blue:"linear-gradient(135deg,#d8efff,#d9ddff)",
-gold:"linear-gradient(135deg,#fff0c2,#ffe0d0)"
-};
-preview.style.background=colors[page.theme]||colors.pink;
+ document.getElementById("preview").style.display="block";
+ document.getElementById("previewTitle").textContent=
+ page.person+" 💖";
+ document.getElementById("previewMessage").textContent=
+ page.message;
+ document.getElementById("previewOccasion").textContent=
+ page.occasion+" • "+page.theme;
+ const link=new URL(location.href);
+ link.search="";
+ link.searchParams.set("page",page.slug);
+ const a=document.createElement("a");
+ a.href=link.toString();
+ a.textContent=link.toString();
+ a.target="_blank";
+ a.rel="noopener";
+ const holder=document.getElementById("previewLink");
+ holder.replaceChildren(document.createTextNode("Share link: "),a);
 }
 
-function showPages(){
-const box=document.getElementById("savedPages");
-const query=document.getElementById("searchBox").value.toLowerCase();
-const matches=pages.filter(p=>p.name.includes(query)||p.person.toLowerCase().includes(query));
+async function createPage(){
+ if(!currentUser){
+  showStatus("Please wait for Firebase connection.");
+  return;
+ }
 
-box.innerHTML="";
-if(matches.length===0){
-box.innerHTML="<p class='small'>No saved pages found.</p>";
-return;
+ const slug=makeSlug(document.getElementById("slug").value);
+ const person=document.getElementById("person").value.trim();
+ const message=document.getElementById("message").value.trim();
+ const occasion=document.getElementById("occasion").value;
+ const theme=document.getElementById("theme").value;
+
+ if(!slug||!person||!message){
+  showStatus("Please fill in all fields.");
+  return;
+ }
+ if(slug.length>60||person.length>100||message.length>3000){
+  showStatus("Please shorten your page name, name or message.");
+  return;
+ }
+
+ createBtn.disabled=true;
+ try{
+  const existing=await getDocs(query(pagesRef,where("slug","==",slug)));
+  if(!existing.empty){
+   showStatus("This page name is already taken. Choose another.");
+   return;
+  }
+
+  const page={
+   slug,person,message,occasion,theme,
+   ownerId:currentUser.uid,
+   createdAt:serverTimestamp()
+  };
+
+  await addDoc(pagesRef,page);
+  showPreview(page);
+  showStatus("Your page is saved online! Share its link.");
+  document.getElementById("slug").value="";
+  document.getElementById("person").value="";
+  document.getElementById("message").value="";
+ }catch(error){
+  showStatus("Could not save page: "+error.message);
+ }finally{
+  createBtn.disabled=false;
+ }
 }
 
-matches.forEach(page=>{
-const item=document.createElement("div");
-item.className="result";
-
-const title=document.createElement("strong");
-title.textContent=page.name;
-
-const detail=document.createElement("p");
-detail.textContent=page.occasion+" • "+page.person;
-
-const open=document.createElement("button");
-open.textContent="Open Preview";
-open.onclick=()=>showPreview(page);
-
-item.append(title,detail,open);
-box.appendChild(item);
-});
+async function searchPages(){
+ const term=document.getElementById("search").value.trim().toLowerCase();
+ const results=document.getElementById("results");
+ results.textContent="Searching...";
+ try{
+  const snapshot=await getDocs(pagesRef);
+  const matches=[];
+  snapshot.forEach(doc=>{
+   const p=doc.data();
+   if(p.slug?.toLowerCase().includes(term)||
+      p.person?.toLowerCase().includes(term)){
+    matches.push(p);
+   }
+  });
+  results.replaceChildren();
+  if(!matches.length){
+   results.textContent="No public pages found.";
+   return;
+  }
+  matches.slice(0,50).forEach(p=>{
+   const item=document.createElement("div");
+   item.className="result";
+   const title=document.createElement("strong");
+   title.textContent=p.person+" — "+p.slug;
+   const detail=document.createElement("p");
+   detail.textContent=p.occasion+" • "+p.theme;
+   const link=document.createElement("a");
+   const url=new URL(location.href);
+   url.search="";
+   url.searchParams.set("page",p.slug);
+   link.href=url.toString();
+   link.textContent="Open and share page";
+   item.append(title,detail,link);
+   results.append(item);
+  });
+ }catch(error){
+  results.textContent="Search error: "+error.message;
+ }
 }
 
-function clearForm(){
-document.getElementById("pageName").value="";
-document.getElementById("person").value="";
-document.getElementById("message").value="";
+async function openSharedPage(){
+ const slug=new URLSearchParams(location.search).get("page");
+ if(!slug)return;
+ try{
+  const snapshot=await getDocs(query(pagesRef,where("slug","==",slug)));
+  if(snapshot.empty){
+   showStatus("This shared page was not found.");
+   return;
+  }
+  showPreview(snapshot.docs[0].data());
+  showStatus("Shared page loaded successfully.");
+ }catch(error){
+  showStatus("Could not open page: "+error.message);
+ }
 }
 
-function toggleMusic(){
-const button=document.getElementById("musicButton");
-
-if(playing){
-if(oscillator) oscillator.stop();
-playing=false;
-button.textContent="♫ Play Music";
-return;
-}
-
-const AudioCtx=window.AudioContext||window.webkitAudioContext;
-if(!AudioCtx){
-alert("Music is not supported in this browser.");
-return;
-}
-
-audioContext=new AudioCtx();
-oscillator=audioContext.createOscillator();
-const gain=audioContext.createGain();
-
-oscillator.type="sine";
-oscillator.frequency.value=392;
-gain.gain.value=0.035;
-
-oscillator.connect(gain);
-gain.connect(audioContext.destination);
-oscillator.start();
-
-playing=true;
-button.textContent="♫ Stop Music";
-}
-
-showPages();
+window.createPage=createPage;
+window.searchPages=searchPages;
+openSharedPage();
 </script>
 </body>
 </html>
+
+
