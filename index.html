@@ -1,20 +1,241 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Akshiuv</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui;color:#302442;background:radial-gradient(circle at 85% 5%,#dfc5ff,transparent 48%),radial-gradient(circle at 10% 90%,#ffe0ef,transparent 45%),#faf7ff}main{max-width:580px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center}button,input,textarea{font:inherit;width:100%;padding:14px;border:1px solid #d9c9ee;border-radius:14px;margin:7px 0;background:white;color:#302442}button{cursor:pointer}.primary{background:#7544bb;color:white;border:0}.tile{padding:23px;text-align:left;box-shadow:0 5px 20px #5d388c14}.tile strong{display:block;font-size:1.15rem;margin-bottom:5px}.screen[hidden]{display:none}h1{font-size:2.5rem;line-height:1.15}h2{font-size:1.7rem}p{line-height:1.55}.muted{color:#695b7d}article{padding:24px;border-radius:24px;background:white;box-shadow:0 8px 30px #5d388c20}article p{white-space:pre-wrap;overflow-wrap:anywhere}.music{width:auto;padding:8px 12px;font-size:.85rem}label{display:block;margin-top:12px}#back{width:auto}#status{font-size:.9rem}
-body{min-height:100vh}main{position:relative;z-index:1}.screen:not([hidden]){animation:enter .45s ease both}button{transition:transform .18s,box-shadow .18s}button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #7544bb35}button:active{transform:scale(.98)}.primary{background:linear-gradient(120deg,#7544bb,#a15acb);box-shadow:0 8px 22px #7544bb35}article{background:linear-gradient(145deg,#fff,#f4eaff)}header{padding:10px 0;margin-bottom:22px}header strong{font-size:1.3rem;letter-spacing:-.5px}.tile{background:#ffffffd9;backdrop-filter:blur(8px);margin:10px 0}#home h1{font-size:clamp(2.5rem,8vw,3.8rem);letter-spacing:-2px;margin-top:35px}.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none}.hearts i{position:absolute;bottom:-40px;color:#a66bd2;opacity:0;font-style:normal;animation:float 11s linear infinite}.hearts i:nth-child(1){left:8%;animation-delay:0s}.hearts i:nth-child(2){left:23%;animation-delay:3s}.hearts i:nth-child(3){left:70%;animation-delay:5s}.hearts i:nth-child(4){left:88%;animation-delay:1s}.hearts i:nth-child(5){left:48%;animation-delay:7s}@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.25}80%{opacity:.2}100%{transform:translateY(-110vh) rotate(30deg);opacity:0}}@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div class="hearts" aria-hidden="true"><i>♥</i><i>♡</i><i>♥</i><i>✧</i><i>♡</i></div><main><header><strong>Akshiuv ✨</strong><button class="music" id="music">♫ Play music</button></header>
-<button id="back" hidden>← Back</button>
-<section class="screen" id="home"><h1>Little moments.<br>Big feelings.</h1><p class="muted">A little corner of the internet for someone special. ✨</p><button class="tile" data-go="choose"><strong>✨ Create a page</strong>Birthdays, notes and celebrations →</button><button class="tile" data-go="search"><strong>🔍 Find a page</strong>Search pages saved on this device →</button><p class="muted">Demo: pages are stored in this browser only.</p></section>
-<section class="screen" id="choose" hidden><h2>Choose a template</h2><button class="tile" data-type="Birthday">🎂 Birthday →</button><button class="tile" data-type="Special note">💌 Special note →</button><button class="tile" data-type="Celebration">🎉 Celebration →</button></section>
-<section class="screen" id="edit" hidden><h2 id="editorTitle"></h2><label>Page name<input id="name" maxlength="60" placeholder="e.g. happy-birthday"></label><label>Title<input id="title" maxlength="100"></label><label>Message<textarea id="message" maxlength="2000" rows="5"></textarea></label><button class="primary" data-go="preview">Preview page →</button></section>
-<section class="screen" id="preview" hidden><h2>Preview</h2><article><small id="previewType"></small><h1 id="previewTitle"></h1><p id="previewMessage"></p></article><button class="primary" id="save">Save on this device</button><p id="status" role="status"></p></section>
-<section class="screen" id="search" hidden><h2>Find a page</h2><input id="query" placeholder="Page name"><button class="primary" id="find">Search</button><div id="results"></div></section>
-<section class="screen" id="view" hidden><article><small id="viewType"></small><h1 id="viewTitle"></h1><p id="viewMessage"></p></article></section>
-</main><script>
-const $=x=>document.getElementById(x);let current='home',history=[],type='Birthday';const key='akshiuv-multi-v1';function pages(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
-function go(id){history.push(current);show(id)}function show(id){current=id;document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==id);$('back').hidden=!history.length;if(id==='preview'){ $('previewType').textContent=type;$('previewTitle').textContent=$('title').value||'Your title';$('previewMessage').textContent=$('message').value||'Your message';$('status').textContent=''}}
-$('back').onclick=()=>{if(history.length)show(history.pop())};document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('editorTitle').textContent=type;go('edit')});
-$('save').onclick=()=>{let name=$('name').value.trim(),title=$('title').value.trim(),message=$('message').value.trim();if(!name||!title||!message){$('status').textContent='Please fill in all fields first.';return}try{let a=pages();if(a.some(p=>p.name.toLowerCase()===name.toLowerCase())){$('status').textContent='Name already saved on this device.';return}a.push({name,title,message,type});localStorage.setItem(key,JSON.stringify(a));$('status').textContent='Saved on this device!';}catch{$('status').textContent='Could not save on this device.'}};
-$('find').onclick=()=>{let q=$('query').value.trim().toLowerCase();$('results').replaceChildren();let a=pages().filter(p=>p.name.toLowerCase().includes(q));if(!a.length){$('results').textContent='No pages found.';return}a.forEach(p=>{let b=document.createElement('button');b.textContent=p.name;b.onclick=()=>{$('viewType').textContent=p.type;$('viewTitle').textContent=p.title;$('viewMessage').textContent=p.message;go('view')};$('results').append(b)})};
-let ctx,timer,playing=false;const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];let step=0;function chord(){if(!ctx||!playing)return;let start=ctx.currentTime;for(const f of chords[step++%chords.length]){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(.025,start+.5);g.gain.linearRampToValueAtTime(0,start+3.5);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+3.6)}}
-$('music').onclick=async()=>{if(playing){playing=false;clearInterval(timer);$('music').textContent='♫ Play music';return}try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();playing=true;chord();timer=setInterval(chord,3800);$('music').textContent='Ⅱ Pause music'}catch{$('music').textContent='Music unavailable'}};
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshiuv | Create Something Special</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#160d2b,#49245f,#bd6595);
+color:white;min-height:100vh;
+}
+header{text-align:center;padding:28px 15px}
+.logo{font-size:38px;font-weight:800;letter-spacing:2px}
+.tagline{margin-top:8px;color:#f5d9ed}
+main{max-width:850px;margin:auto;padding:15px}
+.card{
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.2);
+border-radius:20px;padding:22px;margin-bottom:20px;
+backdrop-filter:blur(10px);
+}
+h2{margin-bottom:15px}
+input,textarea,select{
+width:100%;padding:13px;margin:8px 0 14px;
+border:0;border-radius:10px;font-size:16px;
+background:#fff;color:#292035;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+border:0;border-radius:12px;padding:13px 18px;
+background:#ffb6dc;color:#35133d;
+font-weight:bold;font-size:15px;cursor:pointer;
+margin:5px 4px 5px 0;
+}
+button:hover{background:#fff}
+.secondary{background:#e6d4ff}
+#preview{
+display:none;text-align:center;padding:35px 15px;
+background:linear-gradient(135deg,#ffe0ef,#e9d8ff);
+color:#49245f;border-radius:18px;
+}
+#preview h2{font-size:30px}
+#preview p{white-space:pre-wrap;line-height:1.6}
+.small{font-size:13px;color:#f5d9ed;line-height:1.5}
+.result{
+background:rgba(255,255,255,.1);
+padding:12px;border-radius:10px;margin-top:10px;
+}
+footer{text-align:center;padding:25px;color:#f5d9ed}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ AKSHIUV ✦</div>
+<p class="tagline">Make every moment unforgettable.</p>
+</header>
+
+<main>
+<section class="card" id="creator">
+<h2>✨ Create Your Special Page</h2>
+
+<label>Page name</label>
+<input id="pageName" placeholder="Example: birthday-surprise">
+
+<label>Who is this page for?</label>
+<input id="person" placeholder="Enter a name">
+
+<label>Choose your occasion</label>
+<select id="occasion">
+<option>Birthday</option>
+<option>Anniversary</option>
+<option>Friendship</option>
+<option>Special Message</option>
+<option>Celebration</option>
+</select>
+
+<label>Your message</label>
+<textarea id="message" placeholder="Write something special..."></textarea>
+
+<label>Choose a theme</label>
+<select id="theme">
+<option value="pink">Pink Dreams</option>
+<option value="purple">Purple Magic</option>
+<option value="blue">Blue Sky</option>
+<option value="gold">Golden Glow</option>
+</select>
+
+<button onclick="createPage()">Create My Page ✨</button>
+<button class="secondary" onclick="clearForm()">Clear</button>
+</section>
+
+<section class="card">
+<h2>💌 Your Preview</h2>
+<div id="preview">
+<h2 id="previewTitle"></h2>
+<p id="previewMessage"></p>
+<p id="previewFrom"></p>
+</div>
+<p class="small" id="shareInfo">
+Your created pages are currently saved only in this browser.
+</p>
+<button id="musicButton" onclick="toggleMusic()">♫ Play Music</button>
+</section>
+
+<section class="card">
+<h2>🔎 Find Your Saved Pages</h2>
+<input id="searchBox" placeholder="Search by page name..." oninput="showPages()">
+<div id="savedPages"></div>
+</section>
+</main>
+
+<footer>
+<p>Made with ✨ by Akshiuv</p>
+<p class="small">Create • Celebrate • Share Happiness</p>
+</footer>
+
+<script>
+let pages=JSON.parse(localStorage.getItem("akshiuvPages")||"[]");
+let audioContext=null;
+let oscillator=null;
+let playing=false;
+
+function createPage(){
+const name=document.getElementById("pageName").value.trim();
+const person=document.getElementById("person").value.trim();
+const message=document.getElementById("message").value.trim();
+const occasion=document.getElementById("occasion").value;
+const theme=document.getElementById("theme").value;
+
+if(!name||!person||!message){
+alert("Please fill in the page name, person's name and message.");
+return;
+}
+
+const page={
+name:name.toLowerCase().replace(/\s+/g,"-"),
+person, message, occasion, theme,
+date:new Date().toLocaleDateString()
+};
+
+const existing=pages.findIndex(p=>p.name===page.name);
+if(existing>=0) pages[existing]=page;
+else pages.unshift(page);
+
+localStorage.setItem("akshiuvPages",JSON.stringify(pages));
+showPreview(page);
+showPages();
+}
+
+function showPreview(page){
+const preview=document.getElementById("preview");
+preview.style.display="block";
+document.getElementById("previewTitle").textContent=
+"Happy "+page.occasion+", "+page.person+"! 💖";
+document.getElementById("previewMessage").textContent=page.message;
+document.getElementById("previewFrom").textContent="— Made with love on Akshiuv";
+
+const colors={
+pink:"linear-gradient(135deg,#ffe0ef,#e9d8ff)",
+purple:"linear-gradient(135deg,#e4d5ff,#f8d5f2)",
+blue:"linear-gradient(135deg,#d8efff,#d9ddff)",
+gold:"linear-gradient(135deg,#fff0c2,#ffe0d0)"
+};
+preview.style.background=colors[page.theme]||colors.pink;
+}
+
+function showPages(){
+const box=document.getElementById("savedPages");
+const query=document.getElementById("searchBox").value.toLowerCase();
+const matches=pages.filter(p=>p.name.includes(query)||p.person.toLowerCase().includes(query));
+
+box.innerHTML="";
+if(matches.length===0){
+box.innerHTML="<p class='small'>No saved pages found.</p>";
+return;
+}
+
+matches.forEach(page=>{
+const item=document.createElement("div");
+item.className="result";
+
+const title=document.createElement("strong");
+title.textContent=page.name;
+
+const detail=document.createElement("p");
+detail.textContent=page.occasion+" • "+page.person;
+
+const open=document.createElement("button");
+open.textContent="Open Preview";
+open.onclick=()=>showPreview(page);
+
+item.append(title,detail,open);
+box.appendChild(item);
+});
+}
+
+function clearForm(){
+document.getElementById("pageName").value="";
+document.getElementById("person").value="";
+document.getElementById("message").value="";
+}
+
+function toggleMusic(){
+const button=document.getElementById("musicButton");
+
+if(playing){
+if(oscillator) oscillator.stop();
+playing=false;
+button.textContent="♫ Play Music";
+return;
+}
+
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx){
+alert("Music is not supported in this browser.");
+return;
+}
+
+audioContext=new AudioCtx();
+oscillator=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=392;
+gain.gain.value=0.035;
+
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+oscillator.start();
+
+playing=true;
+button.textContent="♫ Stop Music";
+}
+
+showPages();
+</script>
+</body>
+</html>
